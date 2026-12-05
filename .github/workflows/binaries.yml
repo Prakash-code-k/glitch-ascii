@@ -1,0 +1,50 @@
+# Builds standalone programs (no Python needed) and attaches them to each GitHub release.
+name: binaries
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            asset: gascii-windows-x64.exe
+          - os: macos-latest
+            asset: gascii-macos-arm64
+          - os: ubuntu-latest
+            asset: gascii-linux-x64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install . pyinstaller
+      - run: pyinstaller --onefile --console --name gascii packaging/gascii.py
+      - name: Smoke test
+        run: |
+          ./dist/gascii --version
+          ./dist/gascii docs/demo.png --no-menu -w 40
+      - name: Rename
+        run: |
+          src=dist/gascii; [ "$RUNNER_OS" = "Windows" ] && src=dist/gascii.exe
+          mv "$src" "dist/${{ matrix.asset }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" "dist/${{ matrix.asset }}" --clobber
