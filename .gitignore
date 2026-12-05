@@ -3,5 +3,8 @@ __pycache__/
 build/
 dist/
 .pytest_cache/
-*_ascii.*
+*_ascii.txt
+*_ascii.ans
+*_ascii.png
+*_ascii.html
 *.spec
