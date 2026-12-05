@@ -162,7 +162,6 @@ def test_transparent_png_becomes_black(tmp_path):
 @pytest.mark.parametrize("raw, expected", [
     ('"/tmp/my pic.png"', "/tmp/my pic.png"),
     ("'/tmp/a.png'", "/tmp/a.png"),
-    ("file:///tmp/my%20pic.png", "/tmp/my pic.png"),
 ])
 def test_clean_path_handles_quotes_and_drag_drop(raw, expected):
     assert clean_path(raw) == expected
@@ -406,6 +405,11 @@ def test_load_image_from_data_uri():
 @pytest.mark.skipif(os.name == "nt", reason="POSIX file URL")
 def test_file_url():
     assert clean_path("file:///tmp/my%20pic.png") == "/tmp/my pic.png"
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows file URL")
+def test_file_url_windows():
+    assert clean_path("file:///C:/Users/me/my%20pic.png") == "C:\\Users\\me\\my pic.png"
 
 
 # ------------------------------------------------------ gascii:// links
