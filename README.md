@@ -1,5 +1,10 @@
 # glitch-ascii
 
+[![PyPI](https://img.shields.io/pypi/v/glitch-ascii)](https://pypi.org/project/glitch-ascii/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://pypi.org/project/glitch-ascii/)
+[![tests](https://github.com/Prakash-code-k/glitch-ascii/actions/workflows/tests.yml/badge.svg)](https://github.com/Prakash-code-k/glitch-ascii/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/Prakash-code-k/glitch-ascii/blob/main/LICENSE)
+
 Turn any image into ASCII art, in your terminal or in your browser. Drag a picture in, paste its path or web address, or pick it from a file browser.
 
 **Try it in your browser, nothing to install: <https://prakash-code-k.github.io/glitch-ascii/>**
@@ -15,7 +20,7 @@ Turn any image into ASCII art, in your terminal or in your browser. Drag a pictu
 
 | You have | Run |
 |---|---|
-| Python 3.9+ (recommended) | `pipx install glitch-ascii` |
+| Python 3.10+ (recommended) | `pipx install glitch-ascii` |
 | [uv](https://docs.astral.sh/uv/) | `uv tool install glitch-ascii`, or try it once with `uvx glitch-ascii photo.jpg` |
 | No Python | Download `gascii` for Windows, macOS or Linux from the [Releases page](https://github.com/Prakash-code-k/glitch-ascii/releases) |
 
@@ -177,8 +182,8 @@ python tools/evaluate.py photo.jpg --compare compare.png
 | `tools/` | glyph generator, quality scorer, website checker, default-image setter |
 | `tests/` | pytest suite |
 
-Releasing a new version and putting the website online are described in [PUBLISHING.md](PUBLISHING.md).
+Releasing a new version and putting the website online are described in [PUBLISHING.md](https://github.com/Prakash-code-k/glitch-ascii/blob/main/PUBLISHING.md).
 
 ## License
 
-Prakash Kumar. Images are processed on your own device (in the terminal app or in your browser) and never uploaded.
+[MIT](https://github.com/Prakash-code-k/glitch-ascii/blob/main/LICENSE) © Prakash Kumar. Images are processed on your own device (in the terminal app or in your browser) and never uploaded.
